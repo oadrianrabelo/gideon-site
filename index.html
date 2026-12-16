@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gideon, o servidor do Ádrian</title>
+<meta name="description" content="Servidor pessoal do Ádrian Rabelo.">
+<meta name="theme-color" content="#1D2A5B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231D2A5B'/%3E%3Ccircle cx='15' cy='13' r='6' fill='none' stroke='%23F6C324' stroke-width='5'/%3E%3Cpath d='M21 6v15q0 6-6 6h-5' fill='none' stroke='%23F6C324' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+  @font-face { font-family: "Plex Mono"; font-weight: 700; font-style: normal; font-display: swap; src: url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.3.2/files/ibm-plex-mono-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Plex Mono"; font-weight: 600; font-style: normal; font-display: swap; src: url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.3.2/files/ibm-plex-mono-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Plex Mono"; font-weight: 500; font-style: normal; font-display: swap; src: url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.3.2/files/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Plex Mono"; font-weight: 400; font-style: italic; font-display: swap; src: url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.3.2/files/ibm-plex-mono-latin-400-italic.woff2") format("woff2"); }
+  @font-face { font-family: "Plex Mono"; font-weight: 300; font-style: italic; font-display: swap; src: url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.3.2/files/ibm-plex-mono-latin-300-italic.woff2") format("woff2"); }
+  @font-face { font-family: "Plex Mono"; font-weight: 200; font-style: italic; font-display: swap; src: url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.3.2/files/ibm-plex-mono-latin-200-italic.woff2") format("woff2"); }
+  @font-face { font-family: "Plex Sans"; font-weight: 100 700; font-display: swap; src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/ibm-plex-sans@5.3.1/files/ibm-plex-sans-latin-wght-normal.woff2") format("woff2"); }
+
+  /* Azul de tinta de caneta, amarelo de ipê.
+     Para inverter: fundo #F6C324, nome #1D2A5B, texto #1D2A5B */
+  :root {
+    --fundo: #1D2A5B;
+    --tinta: #F6C324;
+    --texto: #E9E6DA;
+    --margem: clamp(1.25rem, 4vw, 4rem);
+    --colunas: 6;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 3rem;
+    padding: var(--margem);
+    overflow-x: hidden;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: "Plex Sans", system-ui, sans-serif;
+  }
+
+  .nome {
+    order: 2;
+    /* no Plex Mono, cada letra ocupa 0.6em em qualquer peso */
+    font-family: "Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-weight: 700;
+    font-size: min(calc((100vw - 2 * var(--margem)) / (var(--colunas) * 0.6)), 50vh);
+    line-height: 0.8;
+    color: var(--tinta);
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+    padding-bottom: 0.2em;
+  }
+  .nome .parte { display: inline-block; white-space: nowrap; vertical-align: top; }
+  .nome .letra {
+    display: inline-block;
+    width: 0.6em;
+  }
+
+  .fala {
+    order: 1;
+    max-width: 34em;
+    font-size: clamp(1.125rem, 0.95rem + 0.8vw, 1.625rem);
+    line-height: 1.45;
+    font-weight: 420;
+    text-wrap: pretty;
+  }
+  .fala p + p { margin-top: 0.8em; }
+
+  /* Em pé no celular: gid / eon */
+  @media (max-aspect-ratio: 4/5) {
+    :root { --colunas: 3; }
+    .nome .parte { display: block; }
+    .nome .parte + .parte { margin-top: 0.12em; }
+  }
+</style>
+</head>
+<body>
+  <h1 class="nome" aria-label="Gideon"><span class="parte" aria-hidden="true"><span class="letra">g</span><span class="letra">i</span><span class="letra">d</span></span><span class="parte" aria-hidden="true"><span class="letra">e</span><span class="letra">o</span><span class="letra">n</span></span></h1>
+
+  <div class="fala">
+    <p>Oi, eu sou o Gideon, o servidor do Ádrian Rabelo. Ele programa em Rondônia, e eu fico ligado 24 horas por dia rodando os projetos dele.</p>
+    <p>Acabei de ser montado, então ainda tem pouca coisa por aqui.</p>
+  </div>
+
+<script>
+  // Perto do ponteiro, a letra afina e vira itálico.
+  (function () {
+    var nome = document.querySelector('.nome');
+    var letras = Array.prototype.map.call(document.querySelectorAll('.letra'), function (el) {
+      return { el: el, atual: 0 };
+    });
+    var passos = [[700, 'normal'], [600, 'normal'], [500, 'normal'], [400, 'italic'], [300, 'italic'], [200, 'italic']];
+    var ponteiro = null, rodando = false;
+    var semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function alvo(l) {
+      if (!ponteiro) return 0;
+      var r = l.el.getBoundingClientRect();
+      var dx = ponteiro.x - (r.left + r.width / 2);
+      var dy = ponteiro.y - (r.top + r.height / 2);
+      var d = Math.sqrt(dx * dx + dy * dy * 0.6) / (r.width * 1.7);
+      var t = Math.max(0, 1 - d);
+      return t * t * (3 - 2 * t);
+    }
+
+    function desenha(l) {
+      var i = Math.min(passos.length - 1, Math.floor(l.atual * passos.length));
+      if (i === l.passo) return;
+      l.passo = i;
+      l.el.style.fontWeight = passos[i][0];
+      l.el.style.fontStyle = passos[i][1];
+    }
+
+    function quadro() {
+      var mexeu = false;
+      letras.forEach(function (l) {
+        var falta = alvo(l) - l.atual;
+        if (Math.abs(falta) > 0.002) { l.atual += falta * 0.16; mexeu = true; }
+        else { l.atual += falta; }
+        desenha(l);
+      });
+      rodando = mexeu;
+      if (mexeu) requestAnimationFrame(quadro);
+    }
+    function acorda() { if (!rodando) { rodando = true; requestAnimationFrame(quadro); } }
+
+    function segue(e) { abertura = false; ponteiro = { x: e.clientX, y: e.clientY }; acorda(); }
+    function solta() { ponteiro = null; acorda(); }
+
+    var abertura = !semMovimento;
+    nome.addEventListener('pointerdown', segue);
+    window.addEventListener('pointermove', segue);
+    window.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') solta(); });
+    window.addEventListener('pointercancel', solta);
+    document.documentElement.addEventListener('pointerleave', solta);
+
+    // Uma passada só, na abertura, da primeira à última letra.
+    function abre() {
+      var inicio = null, dura = 1900;
+      requestAnimationFrame(function passo(agora) {
+        if (!abertura) return;
+        if (inicio === null) inicio = agora;
+        var p = (agora - inicio) / dura * letras.length - 0.5;
+        if (p >= letras.length) { abertura = false; solta(); return; }
+        var i = Math.max(0, Math.min(letras.length - 1, Math.round(p)));
+        var r = letras[i].el.getBoundingClientRect();
+        ponteiro = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+        acorda();
+        requestAnimationFrame(passo);
+      });
+    }
+    // Carrega todos os pesos antes, para a letra não piscar na troca.
+    Promise.all(passos.map(function (p) {
+      return document.fonts.load(p[1] + ' ' + p[0] + ' 100px "Plex Mono"', 'gideon');
+    })).then(function () { if (abertura) setTimeout(abre, 350); }, function () {});
+  })();
+</script>
+</body>
+</html>
